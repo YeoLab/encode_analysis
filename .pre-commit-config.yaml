@@ -5,13 +5,4 @@ repos:
       - id: black
         name: black-py
         language_version: python3
-        files: \.py$
-
-  - repo: https://github.com/nbQA-dev/nbQA
-    rev: 1.5.2  # Use the latest version of nbQA
-    hooks:
-      - id: nbqa-black
-        name: black-ipynb
-        entry: nbqa black
-        language_version: python3
-        types: [jupyter]
+        files: \.(py|ipynb)$
