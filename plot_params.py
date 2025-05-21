@@ -10,6 +10,6 @@ plt.rcParams['pdf.fonttype'] = 42
 plt.rcParams["image.cmap"] = "Dark2"
 plt.rcParams['axes.prop_cycle'] = plt.cycler(color=plt.cm.Dark2.colors)
 
-figdir = Path('/tscc/nfs/home/hsher/scratch/encode_fig/')
+figdir = Path('/tscc/nfs/home/bay001/projects/charlene_paper_20250521/permanent_data/encode_fig')
 #tabledir=Path('/tscc/nfs/home/hsher/ps-yeolab5/ENCODE_paper_tables')
 tabledir=(Path(__file__).parent.resolve())/'tables'
