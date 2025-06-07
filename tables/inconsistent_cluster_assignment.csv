@@ -1,0 +1,49 @@
+cell,HepG2,HepG2,K562,K562
+batch,ENCODE3,ENCORE,ENCODE3,ENCORE
+RBP_official,,,,
+APEX1,,UTR3,,tRNA
+AQR,SS3,,SS5,
+CACTIN,,tRNA,,SS5
+CDC40,protein-coding INTRON,,,SS5
+CNOT2,,CDS/stop codon,,UTR3
+CTCF,,protein-coding INTRON,,"snoRNA/scaRNA/snRNA,lncRNA INTRON"
+DDX47,,protein-coding INTRON,,lncRNA INTRON
+DDX52,UTR3,,protein-coding INTRON,
+DDX6,protein-coding INTRON,,UTR3,
+DEK,,"CDS/stop codon,snoRNA/scaRNA/snRNA",,UTR5
+DHX30,Mt_RNA,,protein-coding INTRON,
+EEF2,,rRNA,,lncRNA INTRON
+EIF2B3,,UTR3,,lncRNA EXON
+EIF3A,,CDS/stop codon,,UTR5
+EIF4E,,UTR5,,"UTR5,protein-coding INTRON"
+EIF4G2,,,protein-coding INTRON,"Mt_RNA,UTR3"
+FAM120A,protein-coding INTRON,,UTR3,
+FASTKD2,CDS/stop codon,,Mt_RNA,
+FXR1,,tRNA,CDS/stop codon,CDS/stop codon
+GARS1,,protein-coding INTRON,,tRNA
+HLTF,protein-coding INTRON,,LTR/Other repeats,
+KPNB1,,UTR3,,"lncRNA INTRON,protein-coding INTRON"
+NCL,,snoRNA/scaRNA/snRNA,,"snoRNA/scaRNA/snRNA,snoRNA/scaRNA/snRNA"
+NOLC1,CDS/stop codon,,UTR3,
+NPM1,,,lncRNA INTRON,snoRNA/scaRNA/snRNA
+PABPN1,CDS/stop codon,Alu/Other repeats,,
+PARP1,,protein-coding INTRON,,UTR3
+PRPF39,,"protein-coding INTRON,protein-coding INTRON",,snoRNA/scaRNA/snRNA
+PTBP1,protein-coding INTRON,,protein-coding INTRON,"protein-coding INTRON,protein-coding INTRON"
+RBM5,lncRNA EXON,,,SS3
+RECQL,,lncRNA EXON,,rRNA
+SAFB,protein-coding INTRON,,lncRNA INTRON,
+SDAD1,CDS/stop codon,,lncRNA INTRON,
+SF3A1,,SS3,,UTR3
+SMNDC1,snoRNA/scaRNA/snRNA,,SS3,
+SNRPC,,SS5,,CDS/stop codon
+SNRPD3,,snoRNA/scaRNA/snRNA,,SS5
+SRSF7,lncRNA EXON,,CDS/stop codon,
+SRSF9,lncRNA EXON,,,UTR5
+SUPV3L1,SS5,,tRNA,
+TBRG4,tRNA,,Mt_RNA,
+TIAL1,UTR3,,,"UTR3,UTR3,UTR3"
+UTP18,snoRNA/scaRNA/snRNA,,lncRNA INTRON,
+WDR43,CDS/stop codon,,lncRNA INTRON,
+XRCC6,protein-coding INTRON,,lncRNA INTRON,
+XRN2,snRNA,,SS5,
