@@ -10,16 +10,30 @@ CONFIGs=(/tscc/nfs/home/hsher/projects/ENCODE/configs/encode_pe_rules_config_Hep
 /tscc/nfs/home/hsher/projects/ENCODE/configs/Skipper_config_K562_20230620.yaml \
 )
 
+# clean directory
+rm ~/scratch/ENCO*/.snakemake -rf
+rm ~/scratch/ENCO*/stdout -rf
+rm ~/scratch/ENCO*/stderr -rf
+rm ~/scratch/ENCO*/output/tmp -rf
+
 
 for CONFIG in "${CONFIGs[@]}";
 do
     echo $CONFIG
+    # snakemake -kps Skipper.py \
+    #     --configfile $CONFIG \
+    #     --profile profiles/tscc2_snakemake9 "ml_benchmark_done.txt"
     snakemake -kps Skipper.py \
         --configfile $CONFIG \
-        --profile profiles/tscc2_snakemake9 "ml_benchmark_done.txt"
+        --profile profiles/tscc2_snakemake9 "basic_done.txt" \
+        --until finemap_windows
     # snakemake -kps Skipper.py \
     #     --configfile $CONFIG \
     #     --profile profiles/tscc2_snakemake9 --delete-temp-output 
+
+    # snakemake -kps Skipper.py \
+    #     --configfile $CONFIG \
+    #     --profile profiles/tscc2_snakemake9 --list-untracked -n
 
     # --show-failed-logs
 done

@@ -301,8 +301,15 @@ rule clinvar_mondo:
         "/tscc/nfs/home/hsher/projects/skipper/rules/envs/mondo.yaml"
     shell:
         """
-        python {SCRIPT_PATH}/clinvar_mondo_analysis.py \
-            . \
-            {wildcards.gene_name} \
-            output/variants/clinvar_mondo/{wildcards.gene_name}
+        if grep -q "empty file" {input.clinvar}; then
+            echo "empty clinvar file, skip"
+            touch {output[0]}
+            touch {output[1]}
+            exit 0
+        else
+            python {SCRIPT_PATH}/clinvar_mondo_analysis.py \
+                . \
+                {wildcards.gene_name} \
+                output/variants/clinvar_mondo/{wildcards.gene_name}
+        fi
         """

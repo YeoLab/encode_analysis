@@ -101,7 +101,7 @@ def propagate_counts(df, name):
 
 
 if __name__ == "__main__":
-    nxo = from_file("https://purl.obolibrary.org/obo/mondo.owl")
+    nxo = from_file("/tscc/nfs/home/hsher/ontology/mondo/mondo.owl")
     xref_mapping = pd.read_csv(
         "/tscc/nfs/home/hsher/ontology/mondo/mondo_href.csv", index_col=0
     )
@@ -111,7 +111,7 @@ if __name__ == "__main__":
         .str.replace("MEDGEN:", "MedGen:")
     )
     background = pd.read_csv(
-        "/tscc/projects/ps-yeolab5/hsher/RBP_mutation/clinvar_mondo_cnt.txt",
+        "clinvar_mondo_cnt.txt",
         sep=r"\s+",
         names=["value", "index"],
     )
@@ -198,7 +198,6 @@ if __name__ == "__main__":
         ],
         ordered=True,
     )
-
     clinvar["Consequence"] = clinvar["ID"].map(
         clinvar_vep.groupby(by="Uploaded_variation")["Consequence"].agg(
             lambda x: ",".join(list(set(",".join(x).split(","))))
@@ -226,16 +225,22 @@ if __name__ == "__main__":
     clinvar_merged["bad"] = (clinvar_merged["am_class"].eq("likely_pathogenic")) | (
         clinvar_merged["INFO/CLNSIG"].eq("Pathogenic/Likely_pathogenic")
     )
+
     df = propagate_counts(clinvar_merged, rbp)
+    print(df["bad"].value_counts())
+    print(df.query("bad==True")["mondo_set"])
     df.to_csv(f"{out_prefix}.clinvar_mondo_tagged.csv")
 
+    if not df.dropna(subset=["mondo_set"])["bad"].any():
+        print("no pathogenic variants found")
+        pd.DataFrame().to_csv(f"{out_prefix}.clinvar_mondo_stats.csv")
+        sys.exit(0)
+
     # counting
-    print(df.head())
     cnts = pd.pivot_table(
         df.explode("mondo_set"), index="mondo_set", columns="bad", aggfunc="size"
     ).fillna(0)
     cnts["background"] = background_propagated
-    print(cnts.head())
 
     cnts["level"] = pd.Series(cnts.index).apply(get_level).tolist()
     cnts = cnts.loc[cnts["level"] > 0]
@@ -245,10 +250,15 @@ if __name__ == "__main__":
         pd.Series(background_propagated_df.index).apply(get_level).tolist()
     )
 
+    # restrict cnts to those present in background
+    cnts.dropna(subset=["background"], inplace=True)
+
+    # iterate through levels
     stats = []
 
     for name, group in cnts.groupby(by="level"):
         for index, row in group.iterrows():
+            print(group.head())
             total = group[True].sum()
             bg_total = background_propagated_df.loc[
                 background_propagated_df["level"] == name, "n"
@@ -261,6 +271,16 @@ if __name__ == "__main__":
                 columns=[True, False],
             )
             pv, odds_ratio = testing(pivot_table)
+
+            # need to smooth out odds_ratio for a count of 0
+            pseudo_count_total = 10
+            bg_fraction = row["background"] / bg_total
+            odds_ratio = (
+                (row[True] + pseudo_count_total * bg_fraction)
+                / (residual + pseudo_count_total * (1 - bg_fraction))
+            ) / ((row["background"]) / (bg_residual))
+
+            # save data
             stats.append([index, pv, odds_ratio])
     stats = pd.DataFrame(stats, columns=["term", "pvalue", "odds_ratio"])
     stats = stats.merge(cnts, left_on="term", right_index=True)

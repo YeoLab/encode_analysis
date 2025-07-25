@@ -9,8 +9,8 @@ VEP_CACHEDIR: /tscc/nfs/home/hsher/scratch/vep_cache/
 SCRIPT_PATH: /tscc/nfs/home/hsher/projects/ENCODE/2_RBP_mutation/RBP_variants/scripts
 ROULETTE_DIR: /tscc/nfs/home/hsher/ps-yeolab5/roulette/
 GNOMAD_DIR: /tscc/nfs/home/hsher/ps-yeolab5/gnomAD/v4/
-#WORKDIR: /tscc/projects/ps-yeolab5/hsher/RBP_mutation
-WORKDIR: /tscc/projects/ps-yeolab5/hsher/RBP_variant_output
+WORKDIR: /tscc/projects/ps-yeolab5/hsher/RBP_mutation
+# WORKDIR: /tscc/projects/ps-yeolab5/hsher/RBP_variant_output
 # see /tscc/nfs/home/hsher/projects/ENCODE/2_RBP_mutation/RBP_variants/Prepare_ID_conversion.ipynb for how to prepare
 ID_CONVERSION: /tscc/nfs/home/hsher/projects/ENCODE/2_RBP_mutation/RBP_variants/ID_conversion.csv
 # rename chr1 -> 1
