@@ -1,0 +1,61 @@
+# Now benchmark mCross. Thanks Shuhao for running mCross.
+Here is his output `/tscc/nfs/home/hsher/ps-yeolab5/mcross_benchmark`
+```
+conda create -n meme_suite bioconda::meme
+
+fa use output/ml/rbpnet_data/{experiment_label}/test_data.fasta
+
+meme=/tscc/nfs/home/hsher/ps-yeolab5/mcross_benchmark/encode3_hepg2/ctk_mcross/mcross/CITS.QKI_HepG2_ENCSR570WLM/CITS.QKI_HepG2_ENCSR570WLM.00.mat
+fa=/tscc/nfs/home/hsher/scratch/ENCODE3_HepG2/output/ml/rbpnet_data/QKI_HepG2_ENCSR570WLM/test_data.fasta
+outdir=/tscc/nfs/home/hsher/ps-yeolab5/mcross_benchmark/encode3_hepg2/mcross_benchmark
+fimo --oc $outdir --thresh 1 $meme $fa
+(meme_suite) [hsher@login1 ~]$ fimo --oc $outdir --thresh 1 $meme $fa           
+There were no convincing matches to any MEME Suite motif format.
+FATAL: An error occurred reading the motif file. 
+ok great. haha.
+
+exp_id=QKI_HepG2_ENCSR570WLM
+#exp_id=RBFOX2_HepG2_ENCSR987FTF
+homer=/tscc/nfs/home/hsher/ps-yeolab5/mcross_benchmark/encode3_hepg2/ctk_mcross/mcross/CITS.$exp_id/CITS.$exp_id.homer
+skipper_dir=/tscc/nfs/home/hsher/scratch/ENCODE3_HepG2/
+fa=$skipper_dir/output/ml/rbpnet_data/$exp_id/test_data.fasta
+outdir=/tscc/nfs/home/hsher/ps-yeolab5/mcross_benchmark/encode3_hepg2/mcross_benchmark_$exp_id
+score=$outdir/$exp_id.txt
+
+module load homer
+mkdir $outdir
+findMotifs.pl $fa fasta \
+                $outdir \
+                -find $homer | grep '+' > $score;
+
+
+
+mkdir $skipper_dir/output/ml/benchmark/homer/mcross/
+awk -F'\t' '{
+  split($4, a, ".");
+  $4 = a[length(a)];
+  print
+}' OFS='\t' $score | grep -v Dup > $skipper_dir/output/ml/benchmark/homer/mcross/$exp_id.csv
+
+exp_id=QKI_K562_ENCSR366YOG
+# exp_id=RBFOX2_K562_ENCSR756CKJ
+homer=/tscc/nfs/home/hsher/ps-yeolab5/mcross_benchmark/encode3_k562/ctk_mcross/mcross/CITS.$exp_id/CITS.$exp_id.homer
+skipper_dir=/tscc/nfs/home/hsher/scratch/ENCODE3_K562/
+fa=$skipper_dir/output/ml/rbpnet_data/$exp_id/test_data.fasta
+outdir=/tscc/nfs/home/hsher/ps-yeolab5/mcross_benchmark/encode3_k562/mcross_benchmark_$exp_id
+score=$outdir/$exp_id.txt
+
+module load homer
+mkdir $outdir
+findMotifs.pl $fa fasta \
+                $outdir \
+                -find $homer | grep '+' > $score;
+
+
+
+mkdir $skipper_dir/output/ml/benchmark/homer/mcross/
+awk -F'\t' '{
+  split($4, a, ".");
+  $4 = a[length(a)];
+  print
+}' OFS='\t' $score | grep -v Dup > $skipper_dir/output/ml/benchmark/homer/mcross/$exp_id.csv
