@@ -1,18 +1,38 @@
-cell,HepG2,HepG2,K562,K562
-batch,ENCODE,ENCORE,ENCODE,ENCORE
-RBP_official,,,,
-CDC40,INTRON,,,Splice site
-DDX52,UTR3,,INTRON,
-DDX6,INTRON,,UTR3,
-DEK,,CDS,,UTR5
-EIF4G2,,,INTRON,UTR3
-FAM120A,INTRON,,UTR3,
-HLTF,INTRON,,"L1,LTR,Other_RE",
-NKRF,INTRON,,,UTR3
-NOLC1,CDS,,UTR3,
-PABPN1,CDS,"L1,LTR,Other_RE",,
-PTBP1,INTRON,,INTRON,"INTRON,INTRON"
-SF3A1,,Splice site,,UTR3
-SNRPC,,Splice site,,CDS
-SRSF7,UTR5,,CDS,
-TIAL1,UTR3,,,"UTR3,UTR3,UTR3"
+cell,HepG2,HepG2,K562,K562,is_artifact_prone
+batch,ENCODE,ENCORE,ENCODE,ENCORE,
+RBP_official,,,,,
+APEX1,,UTR3,,tRNA,True
+CACTIN,,tRNA,,Splice site,True
+CDC40,INTRON,,,Splice site,False
+DDX52,UTR3,,INTRON,,False
+DDX6,INTRON,,UTR3,,False
+DEK,,"CDS,small RNA",,UTR5,False
+DHX30,non-coding intron/rRNA/MtRNA,,INTRON,,True
+EIF4G2,,,INTRON,UTR3,False
+FAM120A,INTRON,,UTR3,,False
+FASTKD2,CDS,,non-coding intron/rRNA/MtRNA,,True
+GARS1,,INTRON,,tRNA,True
+HLTF,INTRON,,"L1,LTR,Other_RE",,False
+NKRF,INTRON,,,UTR3,False
+NOLC1,CDS,,UTR3,,False
+NPM1,,,lncRNA:INTRON,small RNA,True
+PABPN1,CDS,"L1,LTR,Other_RE",,,False
+PRPF39,,"INTRON,INTRON",,small RNA,True
+PTBP1,INTRON,,INTRON,"INTRON,INTRON",False
+RBM5,non-coding exon,,,Splice site,True
+SAFB,INTRON,,lncRNA:INTRON,,True
+SDAD1,CDS,,lncRNA:INTRON,,True
+SF3A1,,Splice site,,UTR3,False
+SMNDC1,snRNA,,Splice site,,True
+SNRPC,,Splice site,,CDS,False
+SNRPD3,,small RNA,,Splice site,True
+SRSF7,UTR5,,CDS,,False
+SRSF9,non-coding exon,,,UTR5,True
+SUPV3L1,Splice site,,tRNA,,True
+TAF15,INTRON,,INTRON,lncRNA:INTRON,True
+TBRG4,tRNA,,non-coding intron/rRNA/MtRNA,,True
+TIAL1,UTR3,,,"UTR3,UTR3,UTR3",False
+UTP18,small RNA,,lncRNA:INTRON,,True
+WDR43,CDS,,lncRNA:INTRON,,True
+XRCC6,INTRON,,lncRNA:INTRON,,True
+XRN2,snRNA,,Splice site,,True
