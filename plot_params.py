@@ -14,3 +14,4 @@ plt.rcParams["axes.prop_cycle"] = plt.cycler(color=plt.cm.Dark2.colors)
 figdir = Path("/tscc/nfs/home/hsher/scratch/encode_fig/")
 # tabledir=Path('/tscc/nfs/home/hsher/ps-yeolab5/ENCODE_paper_tables')
 tabledir = (Path(__file__).parent.resolve()) / "tables"
+supp_tabledir = Path("/tscc/nfs/home/hsher/scratch/encode_supp_table/")
