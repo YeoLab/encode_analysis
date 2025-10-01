@@ -20,13 +20,16 @@ rm ~/scratch/ENCO*/output/tmp -rf
 for CONFIG in "${CONFIGs[@]}";
 do
     echo $CONFIG
-    # snakemake -kps Skipper.py \
-    #     --configfile $CONFIG \
-    #     --profile profiles/tscc2_snakemake9 "ml_benchmark_done.txt"
+    # run it until ML benchmark is done
+    snakemake -kps Skipper.py \
+        --configfile $CONFIG \
+        --profile profiles/tscc2_snakemake9 "ml_benchmark_done.txt"
+    # run it until basic peak calling
     snakemake -kps Skipper.py \
         --configfile $CONFIG \
         --profile profiles/tscc2_snakemake9 "basic_done.txt" \
         --until finemap_windows
+    # cleanup help
     # snakemake -kps Skipper.py \
     #     --configfile $CONFIG \
     #     --profile profiles/tscc2_snakemake9 --delete-temp-output 
@@ -34,6 +37,4 @@ do
     # snakemake -kps Skipper.py \
     #     --configfile $CONFIG \
     #     --profile profiles/tscc2_snakemake9 --list-untracked -n
-
-    # --show-failed-logs
 done

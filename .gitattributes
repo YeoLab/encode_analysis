@@ -59,3 +59,5 @@ tables/oe_ttype.csv filter=lfs diff=lfs merge=lfs -text
 tables/RBP_KL_similarity_with_rotation.tsv filter=lfs diff=lfs merge=lfs -text
 tables/RBP_pearson_similarity_with_rotation.tsv filter=lfs diff=lfs merge=lfs -text
 tables/all_RBP_clustering.csv filter=lfs diff=lfs merge=lfs -text
+tables/clinvar_stats.csv.gz filter=lfs diff=lfs merge=lfs -text
+tables/RBP_domain_oe.tar.xz filter=lfs diff=lfs merge=lfs -text
