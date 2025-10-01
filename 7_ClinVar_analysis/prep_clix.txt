@@ -1,0 +1,9 @@
+dfs_adjusted['jaccard_distance'] = 1-dfs_adjusted['jaccard']
+dfs_adjusted[['RBP1', 'RBP2', 'jaccard']].dropna().to_csv(tabledir/'clixo_input.tsv',
+                                                                       index=False, header = False,
+                                                                       sep = '\t')
+clixo = pd.read_csv('/tscc/nfs/home/hsher/scratch/encode_clixo.txt', comment = '#', sep = '\t',
+                   names = ['source', 'target', 'node type', 'edge_score'])
+clixo.loc[clixo['edge_score']>0]
+clixo_G = nx.from_pandas_edgelist(clixo.loc[clixo['edge_score']>0.1], source='source', target='target',
+                                  create_using = nx.DiGraph)
